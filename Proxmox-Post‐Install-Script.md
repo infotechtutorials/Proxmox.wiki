@@ -6,3 +6,184 @@ Here are the scripts used in this video:
 
 ``bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/post-pve-install.sh)"``
 
+## Running the Proxmox Post-Install Script Manually:
+
+If you would like to learn how to run these commands Manually instead of using the helper script here are the commands needed:
+
+The first commands modify the repository changes for Proxmox. Logging into a terminal session for your Proxmox Instance. 
+You can do this opening a terminal application and entering: ssh ``root@Your-Proxmox-IP-Address``. e.g.: ``root@192.168.10.100``
+
+Then navigate to the following locations: ``cd /etc/apt/sources.list.d/``
+
+To disable the Proxmox PVE Enterprise Repository, modify the text file using the command: ``nano pve-enterprise.sources``. 
+Add the line ``Enabled: false`` at the end of the repo. Ensure it looks like this:
+
+```
+Types: deb
+URIs: https://enterprise.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-enterprise
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+Enabled: false
+```
+
+To enable the repository you can remove the ``Enabled: false`` line, so the repository will look like this:
+
+```
+Types: deb
+URIs: https://enterprise.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-enterprise
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+```
+
+To disable the Ceph repositories, it's the same idea: ``nano ceph.sources``
+
+```
+Types: deb
+URIs: https://enterprise.proxmox.com/debian/ceph-squid
+Suites: trixie
+Components: enterprise
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+Enabled: false
+```
+
+And to ensure the repository, you need to remove the ``Enabled: false`` line
+
+```
+Types: deb
+URIs: https://enterprise.proxmox.com/debian/ceph-squid
+Suites: trixie
+Components: enterprise
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+```
+
+You can also use the No Subscription repository for Ceph:
+
+```
+Types: deb
+URIs: http://download.proxmox.com/debian/ceph-squid
+Suites: trixie
+Components: no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+```
+
+To add the No Subscription repository:
+
+Create a new file using the command ``touch proxmox.sources``
+Then edit the file using the command: ``nano proxmox.sources``
+
+Then add paste the following lines in the file:
+
+```
+Types: deb
+URIs: http://download.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+```
+
+
+### Updating Proxmox
+
+Usually the helper script will ask you to update the system at the end, but you can update the system after adding your repositories:
+
+```
+apt update && update dist-upgrade -y
+```
+
+### Removing the subscription Nag message
+
+This one is a bit more complex, but what we want to do is navigate to the following location:
+
+```
+cd /usr/share/javascript/proxmox-widget-toolkit
+```
+
+The file that we want to edit is called: "**proxmoxlib.js**" and before we edit this file, I will create a backup copy of the file with the following command:
+
+```
+cp proxmoxlib.js proxmoxlib.js.bak
+```
+
+Afterwards, you want to edit the file with the command:
+
+```
+nano proxmox.js
+```
+
+This is a very large file, but we can search for what we want, so we'll press **"CTRL + W"** on our keyboard and search for **"No valid subscription"**.
+
+And we want to find this sections of the script:
+
+
+        `checked_command: function (orig_cmd) {`
+            `Proxmox.Utils.API2Request({`
+                `url: '/nodes/localhost/subscription',`
+                `method: 'GET',`
+                `failure: function (response, opts) {`
+                    `Ext.Msg.alert(gettext('Error'), response.htmlStatus);`
+                `},`
+                `success: function (response, opts) {`
+                    `let res = response.result;`
+                    `if (`
+                        `res === null ||`
+                        `res === undefined ||`
+                        `!res ||`
+                        `res.data.status.toLowerCase() == 'NoMoreNagging'`
+                    `) {`
+                        `Ext.Msg.show({`
+                            `title: gettext('No valid subscription'),`
+                            `icon: Ext.Msg.WARNING,`
+                            `message: Proxmox.Utils.getNoSubKeyHtml(res.data.url),`
+                            `buttons: Ext.Msg.OK,`
+                            `callback: function (btn) {`
+                                `if (btn !== 'ok') {`
+                                    `return;`
+                                `}`
+                                `orig_cmd();`
+                            `},`
+                        `});`
+                    `} else {`
+                        `orig_cmd();`
+                    `}`
+                `},`
+            `});`
+        `},`
+
+And replace this block of code with this:
+
+
+    `    checked_command: function (orig_cmd) {`
+                        `orig_cmd();`
+                    
+        `},`
+
+Then we'll and we'll run the command 
+```
+systemctl restart pveproxy
+```
+
+And that should get rid of the annoying subscription nag message when you log into Proxmox.
+
+## Turning off the Cluster features
+
+Then the helper script, turns off the HA feature if you request it, to turn it back on, use these commands:
+
+### Turning on High Availability (HA):
+```
+systemctl enable pve-ha-lrm 
+systemctl start pve-ha-lrm 
+systemctl enable pve-ha-crm 
+systemctl start pve-ha-crm
+```
+
+### Turning on Corosync:
+
+```
+systemctl enable corosync
+systemctl start corosync
+```
+
+
+
