@@ -154,10 +154,10 @@ And we want to find this sections of the script:
 And replace this block of code with this:
 
 ```
-checked_command: function (orig_cmd) {`
-                        `orig_cmd();`
+           checked_command: function (orig_cmd) {
+                                  orig_cmd();
                     
-},
+           },
 ```
 Then we'll and we'll run the command 
 ```
