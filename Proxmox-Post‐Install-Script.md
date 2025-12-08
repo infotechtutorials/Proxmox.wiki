@@ -170,7 +170,7 @@ And that should get rid of the annoying subscription nag message when you log in
 
 Then the helper script, turns off the HA feature if you request it, to turn it back on, use these commands:
 
-### Turning on High Availability (HA):
+### Re-Enabling High Availability (HA):
 ```
 systemctl enable pve-ha-lrm 
 systemctl start pve-ha-lrm 
@@ -179,6 +179,8 @@ systemctl start pve-ha-crm
 ```
 
 ### Turning on Corosync:
+
+You can re-enable Corosync with the following command.
 
 ```
 systemctl enable corosync
