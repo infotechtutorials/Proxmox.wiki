@@ -116,49 +116,49 @@ This is a very large file, but we can search for what we want, so we'll press **
 
 And we want to find this sections of the script:
 
-
-        `checked_command: function (orig_cmd) {`
-            `Proxmox.Utils.API2Request({`
-                `url: '/nodes/localhost/subscription',`
-                `method: 'GET',`
-                `failure: function (response, opts) {`
-                    `Ext.Msg.alert(gettext('Error'), response.htmlStatus);`
-                `},`
-                `success: function (response, opts) {`
-                    `let res = response.result;`
-                    `if (`
-                        `res === null ||`
-                        `res === undefined ||`
-                        `!res ||`
-                        `res.data.status.toLowerCase() == 'NoMoreNagging'`
-                    `) {`
-                        `Ext.Msg.show({`
-                            `title: gettext('No valid subscription'),`
-                            `icon: Ext.Msg.WARNING,`
-                            `message: Proxmox.Utils.getNoSubKeyHtml(res.data.url),`
-                            `buttons: Ext.Msg.OK,`
-                            `callback: function (btn) {`
-                                `if (btn !== 'ok') {`
-                                    `return;`
-                                `}`
-                                `orig_cmd();`
-                            `},`
-                        `});`
-                    `} else {`
-                        `orig_cmd();`
-                    `}`
-                `},`
-            `});`
-        `},`
-
+```
+        checked_command: function (orig_cmd) {
+            Proxmox.Utils.API2Request({
+                url: '/nodes/localhost/subscription',
+                method: 'GET',
+                failure: function (response, opts) {
+                    Ext.Msg.alert(gettext('Error'), response.htmlStatus);
+                },
+                success: function (response, opts) {
+                    let res = response.result;
+                    if (
+                        res === null ||
+                        res === undefined ||
+                        !res ||
+                        res.data.status.toLowerCase() == 'NoMoreNagging'
+                    ) {
+                        Ext.Msg.show({
+                            title: gettext('No valid subscription'),
+                            icon: Ext.Msg.WARNING,
+                            message: Proxmox.Utils.getNoSubKeyHtml(res.data.url),
+                            buttons: Ext.Msg.OK,
+                            callback: function (btn) {
+                                if (btn !== 'ok') {
+                                    return;
+                                }
+                                orig_cmd();
+                            },
+                        });
+                    } else {
+                        orig_cmd();
+                    }
+                },
+            });
+        },
+```
 And replace this block of code with this:
 
-
-    `    checked_command: function (orig_cmd) {`
+```
+checked_command: function (orig_cmd) {`
                         `orig_cmd();`
                     
-        `},`
-
+},
+```
 Then we'll and we'll run the command 
 ```
 systemctl restart pveproxy
