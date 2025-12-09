@@ -187,5 +187,51 @@ systemctl enable corosync
 systemctl start corosync
 ```
 
+### Modify the Default Storage Partitions
+
+By default, Proxmox will format your storage into a Local Volume and a Local-LVM Volume. The Local Volume is able to store ISO Files, Backup Files and Container Templates but not Virtual Machine disk files for either VMs or Contains and the Local-LVM Storage can store Virtual Machine Disk but not ISO Files, Backup Files and Container Templates.
+
+So what we can do is remove the Local-LVM partition and add that space to the Local Partition:
+
+Back in my command line, I will enter the command:
+
+```
+root@pm1:~# lvs
+  LV   VG  Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  data pve twi-a-tz--  17.71g             0.00   1.58
+  root pve -wi-ao---- <25.03g
+  swap pve -wi-ao----  <7.38g
+```
+
+We can see that my ``data`` partition is 17.71g and my ``root`` partition is 25.05g. SO we can remove the ``data`` partition with the following command:
+
+```
+root@pm1:~# lvremove /dev/pve/data
+Do you really want to remove active logical volume pve/data? [y/n]: y
+  Logical volume "data" successfully removed.
+```
+
+Then we'll do another ``lvs``
+
+```
+root@pm1:~# lvs
+  LV   VG  Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  root pve -wi-ao---- <25.03g
+  swap pve -wi-ao----  <7.38g
+```
+
+We can see that the ``data`` partition is now gone. So next, we'll extend the ``root`` partition to take up the space that the ``data`` partition left back. Then we'll do a ``lvs`` command to confirm that the root partition indeed took up the remaining space.
+
+```
+root@pm1:~# lvextend -l +100%FREE /dev/pve/root
+  Size of logical volume pve/root changed from <25.03 GiB (6407 extents) to 52.12 GiB (13343 extents).
+  Logical volume pve/root successfully resized.
+root@pm1:~# lvs
+  LV   VG  Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  root pve -wi-ao---- 52.12g
+  swap pve -wi-ao---- <7.38g
+```
+
+
 
 
