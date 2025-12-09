@@ -187,7 +187,7 @@ systemctl enable corosync
 systemctl start corosync
 ```
 
-### Modify the Default Storage Partitions
+## Modify the Default Storage Partitions
 
 By default, Proxmox will format your storage into a Local Volume and a Local-LVM Volume. The Local Volume is able to store ISO Files, Backup Files and Container Templates but not Virtual Machine disk files for either VMs or Contains and the Local-LVM Storage can store Virtual Machine Disk but not ISO Files, Backup Files and Container Templates.
 
