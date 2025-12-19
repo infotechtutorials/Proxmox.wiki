@@ -18,7 +18,7 @@ This section of the documentation focuses on practical, real-world usage of Prox
 
 * Common issues and troubleshooting
 
-### ## Who this documentation is for
+### Who this documentation is for
 
 * IT professionals managing labs or production-like environments
 
