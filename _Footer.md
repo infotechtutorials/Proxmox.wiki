@@ -1,8 +1,7 @@
 ---
 
 📘 **Infotech Tutorials Documentation**  
-🔗 [YouTube](https://youtube.com/@infotechtutorials) |  
-📂 [GitHub Repo](https://github.com/infotechtutorials/Proxmox) |  
-🌐 [Website](https://infotechtutorials.ca)
+🔗 [YouTube](https://www.youtube.com/@infotechtr) |  
+🐦 [X (Twitter)](https://x.com/InfoTechTR)
 
 © 2025 Infotech Tutorials. All rights reserved.
