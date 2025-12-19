@@ -8,7 +8,7 @@ Here are the scripts used in this video:
 
 ## Running the Proxmox Post-Install Script Manually:
 
-If you would like to learn how to run these commands Manually instead of using the helper script here are the commands needed:
+If you would like to learn how to run these commands manually instead of using the helper script, here are the commands needed:
 
 The first commands modify the repository changes for Proxmox. Logging into a terminal session for your Proxmox Instance. 
 You can do this opening a terminal application and entering: ssh ``root@Your-Proxmox-IP-Address``. e.g.: ``root@192.168.10.100``
