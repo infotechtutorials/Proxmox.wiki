@@ -10,15 +10,39 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/Proxmo
 
 ## Running the Proxmox Post-Install Script Manually:
 
-If you would like to learn how to run these commands manually instead of using the helper script, here are the commands needed:
+If you would like to run these steps manually instead of using the helper script, follow the instructions below.
 
-The first commands modify the repository changes for Proxmox. Logging into a terminal session for your Proxmox Instance. 
-You can do this opening a terminal application and entering: ssh ``root@Your-Proxmox-IP-Address``. e.g.: ``root@192.168.10.100``
+### Modifying Proxmox Repository Configuration
 
-Then navigate to the following locations: ``cd /etc/apt/sources.list.d/``
+First, log in to your Proxmox server using SSH.
+Open a terminal and connect using:
 
-To disable the Proxmox PVE Enterprise Repository, modify the text file using the command: ``nano pve-enterprise.sources``. 
-Add the line ``Enabled: false`` at the end of the repo. Ensure it looks like this:
+```
+ssh root@Your-Proxmox-IP-Address
+```
+
+Example:
+
+```
+ssh root@10.10.10.50
+```
+
+Navigate to the repository configuration directory:
+
+```
+cd /etc/apt/sources.list.d/
+```
+### Disable the Proxmox PVE Enterprise Repository
+
+```
+nano pve-enterprise.sources
+```
+
+Add the following line at the end of the file:
+
+`Enable: false`
+
+The file should look like this:
 
 ```
 Types: deb
@@ -39,7 +63,13 @@ Components: pve-enterprise
 Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
 ```
 
-To disable the Ceph repositories, it's the same idea: ``nano ceph.sources``
+To disable the Ceph repositories, it's the same idea: edit the Ceph repository with the command:
+
+```
+nano ceph.sources
+```
+
+Add the `Enabled: false` line at the bottom.
 
 ```
 Types: deb
@@ -50,7 +80,7 @@ Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
 Enabled: false
 ```
 
-And to ensure the repository, you need to remove the ``Enabled: false`` line
+And to re-enable the repository, you need to remove the ``Enabled: false`` line
 
 ```
 Types: deb
@@ -84,7 +114,6 @@ Suites: trixie
 Components: pve-no-subscription
 Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
 ```
-
 
 ### Updating Proxmox
 
