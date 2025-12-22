@@ -272,7 +272,9 @@ This command will tell you if you CPU is AMD or Intel.
 - VT-x = Intel
 - AMD-V = AMD
 
-`lscpu | egrep "Virtualization|Vendor"`
+```
+lscpu | egrep "Virtualization|Vendor"
+```
 
 ### Intel base CPU configuration
 
@@ -288,20 +290,28 @@ modprobe kvm_intel
 
 ### Verify
 
-`cat /sys/module/kvm_intel/parameters/nested`
+```
+cat /sys/module/kvm_intel/parameters/nested
+```
 
 ## AMD base CPU configuration
 
 ```
 echo "options kvm-amd nested=1" > /etc/modprobe.d/kvm-amd.conf
+```
+```
 modprobe -r kvm_amd
+```
+```
 modprobe kvm_amd
 ```
 
 
 ### Verify
 
-`cat /sys/module/kvm_amd/parameters/nested`
+```
+cat /sys/module/kvm_amd/parameters/nested
+```
 
 
 
