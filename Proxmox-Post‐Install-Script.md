@@ -232,6 +232,37 @@ root@pm1:~# lvs
   swap pve -wi-ao---- <7.38g
 ```
 
+## Configuring Nested Virtualization
+
+### Verify Virtualization on the Proxmox Host
+
+This command will tell you if you CPU is AMD or Intel.
+
+- VT-x = Intel
+- AMD-V = AMD
+
+`lscpu | egrep "Virtualization|Vendor"`
+
+### Intel base CPU configuration
+
+`echo "options kvm-intel nested=Y" > /etc/modprobe.d/kvm-intel.conf`
+`modprobe -r kvm_intel`
+`modprobe kvm_intel`
+
+### Verify
+
+`cat /sys/module/kvm_intel/parameters/nested`
+
+## AMD base CPU configuration
+
+`echo "options kvm-amd nested=1" > /etc/modprobe.d/kvm-amd.conf`
+`modprobe -r kvm_amd`
+`modprobe kvm_amd`
+
+### Verify
+
+`cat /sys/module/kvm_amd/parameters/nested`
+
 
 
 
