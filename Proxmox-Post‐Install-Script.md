@@ -4,7 +4,9 @@ Here are the scripts used in this video:
 
 ### Run this script on your Proxmox Instance using the terminal:
 
-``bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/post-pve-install.sh)"``
+```
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/post-pve-install.sh)"
+```
 
 ## Running the Proxmox Post-Install Script Manually:
 
