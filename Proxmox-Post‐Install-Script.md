@@ -278,7 +278,11 @@ This command will tell you if you CPU is AMD or Intel.
 
 ```
 echo "options kvm-intel nested=Y" > /etc/modprobe.d/kvm-intel.conf
+```
+```
 modprobe -r kvm_intel
+```
+```
 modprobe kvm_intel
 ```
 
